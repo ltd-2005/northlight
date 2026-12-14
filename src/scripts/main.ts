@@ -617,8 +617,10 @@ function heroLight() {
 
 /* Manifesto: words fill in with scroll */
 function manifesto() {
-  const el = $('[data-words]');
-  if (!el) return;
+  $$('[data-words]').forEach(statementWords);
+}
+
+function statementWords(el: HTMLElement) {
   const words = (el.textContent || '').trim().split(/\s+/);
   el.setAttribute('aria-label', words.join(' '));
   // Keep the highlighted phrases (<strong class="hl">): each of their words gets the highlight too
@@ -640,6 +642,21 @@ function manifesto() {
   gsap.to($$('.w', el), {
     opacity: 1, stagger: 0.05, ease: 'none',
     scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true },
+  });
+}
+
+/* Edge notes: photos beside a small paragraph drift at their own speeds (desktop only, phones get a static row) */
+function edgeFloats() {
+  if (reduced) return;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    $$('[data-edge-float]').forEach((el) => {
+      const speed = parseFloat(el.dataset.edgeFloat || '0.1');
+      gsap.fromTo(el, { y: () => -speed * innerHeight }, {
+        y: () => speed * innerHeight, ease: 'none', force3D: true, immediateRender: false,
+        scrollTrigger: { trigger: el.closest('[data-edge]') as HTMLElement, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+      });
+    });
   });
 }
 
@@ -1516,6 +1533,7 @@ async function boot() {
     if (img.complete) ok(); else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }
   });
   manifesto();
+  edgeFloats();
   servicesAccordion();
   beforeAfterTabs();
   stylesList();

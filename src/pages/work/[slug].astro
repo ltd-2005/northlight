@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import Icon from '../../components/Icon.astro';
 import Button from '../../components/Button.astro';
+import Statement from '../../components/Statement.astro';
+import EdgeNote from '../../components/EdgeNote.astro';
 import { projects, showcase } from '../../data/projects';
 import { details } from '../../data/details';
 import { url } from '../../lib/url';
@@ -60,13 +62,19 @@ const tourSide = ['wide', 'left', 'right', 'left', 'right'];
       ))}
     </ul>
 
-    <div class="cs-story">
-      <h2 class="h3 cs-story__title" data-split>The <em>story</em></h2>
-      <div class="cs-story__text">
-        {s.story.map((para) => <p data-type set:html={rich(para)} />)}
-      </div>
-    </div>
   </section>
+
+  <!-- The story: full-width statements alternate with small edge notes and drifting photos -->
+  <section class="cs-story-head wrap">
+    <h2 class="h3 cs-story__title" data-split>The <em>story</em></h2>
+  </section>
+  {s.story.map((para, k) => {
+    const short = para.replace(/\*\*/g, '').length <= 200;
+    const pics = [1, 2, 3].map((n) => p.images[(k * 2 + n) % p.images.length]).map((img) => ({ label: img.label, tone: img.tone, photo: photoName(img.label) }));
+    return k % 2 === 0 && short
+      ? <Statement text={para} />
+      : <EdgeNote side={k % 2 ? 'right' : 'left'} text={para} pics={pics} />;
+  })}
 
   <!-- Room by room: every photo opens full screen -->
   <section class="cs-tour wrap" data-lightbox-group>

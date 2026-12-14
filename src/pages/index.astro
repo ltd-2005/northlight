@@ -6,6 +6,8 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import Marquee from '../components/Marquee.astro';
 import MotionLab from '../components/MotionLab.astro';
+import Statement from '../components/Statement.astro';
+import EdgeNote from '../components/EdgeNote.astro';
 import { marquees } from '../data/marquees';
 import { featured, projects, timeline, showcase } from '../data/projects';
 import { services, process, materials, testimonials, posts, faqs } from '../data/content';
@@ -70,14 +72,21 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'sho
   </section>
 
   <!-- Manifesto: words fill in with scroll -->
-  <section class="manifesto wrap" data-manifesto>
-    <p class="eyebrow" data-reveal>Our approach</p>
-    <p class="manifesto__text h2" data-words set:html={rich(manifesto)} />
-    <div class="manifesto__float manifesto__float--l" data-float="-0.18"><Media tone="fog" label="Low winter light across a pine floor" ratio="4/5" /></div>
-    <div class="manifesto__float manifesto__float--r" data-float="0.12"><Media tone="ember" label="Lamp-lit reading corner at dusk" ratio="3/4" /></div>
-  </section>
+  <Statement eyebrow="Our approach" text={manifesto} />
 
   <Marquee items={marquees.homeIntro} label="What we care about" speed={80} />
+
+  <!-- A quiet paragraph against the right edge, photos drifting beside it -->
+  <EdgeNote
+    side="right"
+    eyebrow="How we start"
+    text="Before we draw anything we **visit the house at three in the afternoon**, in winter if we can, and watch where the light lands. We note which rooms stay warm, which doors stick, and where the family actually sits. The plan comes from that walk, not from a mood board."
+    pics={[
+      { label: 'Low winter light across a pine floor', tone: 'fog' },
+      { label: 'Lamp-lit reading corner at dusk', tone: 'ember', ratio: '3/4' },
+      { label: 'Window seat detail', tone: 'oak', ratio: '1/1' },
+    ]}
+  />
 
   <!-- Selected work: vertical scroll pans the gallery sideways -->
   <section class="work-pan" data-pan>
@@ -331,8 +340,21 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'sho
     </div>
   </section>
 
+  <Statement text="A finished room is one where **nobody mentions the furniture**, only how **easy it is to stay.**" />
+
   <!-- Towns marquee -->
   <Marquee items={marquees.homeTowns} label="Towns we have worked in" speed={60} dir={-1} />
+
+  <EdgeNote
+    side="left"
+    eyebrow="After the install"
+    text="We come back **a year later, in a different season**, to see what got used and what did not. Sometimes a chair moves. Sometimes a whole wall of shelves turns out to be wrong. We would rather hear it from you in person than find out from a photograph."
+    pics={[
+      { label: 'Screened porch in snow', tone: 'tide' },
+      { label: 'Boot room slate floor', tone: 'granite', ratio: '3/4' },
+      { label: 'Guest room pine floor', tone: 'oak', ratio: '1/1' },
+    ]}
+  />
 
   <!-- Testimonials -->
   <section class="quotes wrap" data-quotes>
