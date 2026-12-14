@@ -1,0 +1,15 @@
+---
+/**
+ * Full-width statement paragraph: bold, very large type across the whole screen.
+ * Words fill in with scroll (manifesto() in main.ts). `text` takes **phrase** marks like the rest of the site.
+ */
+import { rich } from '../lib/rich';
+interface Props { text: string; eyebrow?: string; class?: string }
+const { text, eyebrow, class: cls = '' } = Astro.props;
+---
+<section class:list={['stmt', cls]}>
+  <div class="stmt__inner wrap">
+    {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+    <p class="stmt__text" data-words set:html={rich(text)} />
+  </div>
+</section>

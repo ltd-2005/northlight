@@ -1,0 +1,30 @@
+---
+/**
+ * Small paragraph that sits against one edge of the screen, with photos floating beside it in parallax.
+ * No inline image pills. The photos drift at their own speeds (edgeFloats() in main.ts); on phones they sit in a row below.
+ */
+import Media from './Media.astro';
+import { rich } from '../lib/rich';
+import { photoName } from '../lib/photos';
+type Tone = 'fog' | 'oak' | 'spruce' | 'ember' | 'granite' | 'tide';
+interface Pic { label: string; tone?: Tone; photo?: string; ratio?: string }
+interface Props { text: string | string[]; side?: 'left' | 'right'; eyebrow?: string; pics: Pic[]; class?: string }
+const { text, side = 'left', eyebrow, pics, class: cls = '' } = Astro.props;
+const paras = Array.isArray(text) ? text : [text];
+// How far each photo travels against the scroll. Different on purpose, so they never move as a block.
+const speeds = [-0.2, 0.12, -0.08];
+const ratios = ['4/5', '1/1', '3/4'];
+---
+<section class:list={['edge', `edge--${side}`, cls]} data-edge>
+  <div class="edge__inner wrap">
+    <div class="edge__text">
+      {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+      {paras.map((t) => <p class="edge__p" data-type set:html={rich(t)} />)}
+    </div>
+    {pics.slice(0, 3).map((p, i) => (
+      <div class={`edge__fig edge__fig--${'abc'[i]}`} data-edge-float={speeds[i]}>
+        <Media tone={p.tone ?? 'fog'} label={p.label} photo={p.photo ?? photoName(p.label)} ratio={p.ratio ?? ratios[i]} parallax={false} showLabel={false} />
+      </div>
+    ))}
+  </div>
+</section>

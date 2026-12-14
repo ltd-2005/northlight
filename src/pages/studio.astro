@@ -2,6 +2,8 @@
 import { rich } from '../lib/rich';
 import PillImage from '../components/PillImage.astro';
 import Marquee from '../components/Marquee.astro';
+import Statement from '../components/Statement.astro';
+import EdgeNote from '../components/EdgeNote.astro';
 import { marquees } from '../data/marquees';
 import Base from '../layouts/Base.astro';
 import Media from '../components/Media.astro';
@@ -21,16 +23,26 @@ import { cta } from '../data/site';
     </div>
   </header>
 
-  <section class="story wrap">
-    <div class="story__sticky">
-      <h2 class="h2" data-split>Why <PillImage photo="window-bench-over-casco-bay" tone="fog" /> <em>Northlight</em></h2>
-    </div>
-    <div class="story__text">
-      <p data-type><strong class="hl">North light</strong> is the even, glare-free light from a window that faces north. Painters and architects have preferred it for centuries because <strong class="hl">it barely changes from morning to evening</strong>. In a Maine winter it is often the only light a room gets, so we plan every house around it.</p>
-      <p data-type>Maren Hale started the studio in <strong class="hl">2014</strong> after ten years in Boston architecture offices. She wanted to design houses for the way people in Maine actually live: <strong class="hl">long winters, muddy boots, short bright summers</strong> and a lot of time at home.</p>
-      <p data-type>We keep the studio <strong class="hl">small on purpose</strong>. About a dozen projects a year means every client works with <strong class="hl">the same two or three people</strong> from the first visit to the day the last lamp goes in.</p>
-    </div>
+  <section class="story-head wrap">
+    <h2 class="h2" data-split>Why <PillImage photo="window-bench-over-casco-bay" tone="fog" /> <em>Northlight</em></h2>
   </section>
+
+  <Statement text="**North light** barely changes from morning to evening. In a Maine winter it is often the only light a room gets, so **we plan every house around it.**" />
+
+  <EdgeNote
+    side="right"
+    text={[
+      '**North light** is the even, glare-free light from a window that faces north. Painters and architects have preferred it for centuries because **it barely changes from morning to evening**.',
+      'Maren Hale started the studio in **2014** after ten years in Boston architecture offices. She wanted to design houses for the way people in Maine actually live: **long winters, muddy boots, short bright summers** and a lot of time at home.',
+    ]}
+    pics={[
+      { label: 'Studio interior worktables', tone: 'oak' },
+      { label: 'Sample library wall', tone: 'spruce', ratio: '3/4' },
+      { label: 'Window bench over Casco Bay', tone: 'fog', ratio: '1/1' },
+    ]}
+  />
+
+  <Statement text="We keep the studio **small on purpose**, so every client works with **the same two or three people** from the first visit to the last lamp." />
 
   <section class="values wrap">
     <article class="value spot" data-reveal>

@@ -757,7 +757,7 @@
 .cs-numbers li + li { padding-left: 1.5rem; border-left: 1px solid var(--line); }
 .cs-numbers__value { font-size: clamp(2.2rem, 4.4vw, 4.2rem); font-weight: 400; font-stretch: 120%; letter-spacing: -0.04em; line-height: 1; }
 .cs-numbers__label { color: var(--muted); font-size: 0.95rem; max-width: 20ch; }
-.cs-story { padding-top: var(--section); }
+.cs-story-head { padding-top: var(--section); }
 
 .cs-tour { padding-block: var(--section) 0; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.25rem; row-gap: clamp(4rem, 9vw, 8rem); }
 .cs-tour__head { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; }
@@ -910,4 +910,44 @@ body.is-inverted {
   .bas__panel { grid-template-columns: 1fr 1fr auto; column-gap: 2rem; }
   .bas__panel .ba { grid-column: 1 / -1; }
   .bas__notes { grid-column: 1 / -1; grid-template-columns: 1fr 1fr auto; column-gap: 2rem; align-items: end; }
+}
+
+/* ---------- Paragraph variety: full-width statements and small edge notes ---------- */
+.stmt { padding-block: var(--section); }
+.stmt__inner { display: grid; gap: clamp(1.4rem, 2.4vw, 2.4rem); }
+.stmt__text {
+  font-size: clamp(2.3rem, 7.4vw, 8.6rem);
+  font-weight: 720;
+  font-stretch: 104%;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.stmt__text .w { opacity: 0.16; transition: none; }
+.stmt__text .w.hl { font-weight: 720; }
+.reduced .stmt__text .w, .no-js .stmt__text .w { opacity: 1; }
+
+.edge { position: relative; padding-block: calc(var(--section) * 0.7); }
+.edge__inner { position: relative; min-height: clamp(30rem, 78vh, 46rem); }
+.edge__text { position: relative; z-index: 2; width: min(23rem, 32%); display: grid; gap: 1.1rem; align-content: start; }
+.edge--right .edge__text { margin-left: auto; }
+.edge__p { font-size: clamp(0.92rem, 1vw, 1.02rem); line-height: 1.62; color: var(--muted); letter-spacing: 0; }
+.edge__fig { position: absolute; z-index: 1; will-change: transform; }
+/* Photos sit away from the text edge: a tall one, a small one lower, a mid one lowest */
+.edge--left .edge__fig--a { right: 6%; top: 0; width: 25%; }
+.edge--left .edge__fig--b { right: 38%; top: 38%; width: 15%; }
+.edge--left .edge__fig--c { right: 0; top: 62%; width: 19%; }
+.edge--right .edge__fig--a { left: 6%; top: 4%; width: 21%; }
+.edge--right .edge__fig--b { left: 31%; top: 46%; width: 16%; }
+.edge--right .edge__fig--c { left: 0; top: 66%; width: 23%; }
+@media (max-width: 899px) {
+  .stmt { padding-block: clamp(4rem, 16vw, 6rem); }
+  .stmt__text { font-size: clamp(2.1rem, 10.4vw, 3.6rem); line-height: 1.02; }
+  .edge { padding-block: clamp(3rem, 12vw, 5rem); }
+  .edge__inner { min-height: 0; display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; align-items: start; }
+  .edge__text { width: min(100%, 26rem); grid-column: 1 / -1; }
+  .edge--right .edge__text { margin-left: auto; }
+  .edge__fig { position: static; width: auto !important; }
+  .edge__fig--c { display: none; }
+  .edge__fig--b { margin-top: 2.4rem; }
 }
